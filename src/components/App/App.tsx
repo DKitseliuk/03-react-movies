@@ -13,16 +13,13 @@ function App() {
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   function openMovieModal(movie: Movie): void {
     setSelectedMovie(movie);
-    setIsModalOpen(true);
   }
 
   function closeMovieModal(): void {
     setSelectedMovie(null);
-    setIsModalOpen(false);
   }
 
   async function onSubmit(query: string): Promise<void> {
@@ -55,9 +52,9 @@ function App() {
       {isLoading && <Loader />}
       {isError && <ErrorMessage />}
       {movies.length > 0 && (
-        <MovieGrid movies={movies} onSelected={openMovieModal} />
+        <MovieGrid movies={movies} onSelect={openMovieModal} />
       )}
-      {isModalOpen && selectedMovie && (
+      {selectedMovie && (
         <MovieModal movie={selectedMovie} onClose={closeMovieModal} />
       )}
     </>

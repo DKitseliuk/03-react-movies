@@ -2,15 +2,15 @@ import css from './MovieGrid.module.css';
 import type { Movie } from '../../types/movie';
 
 interface MovieGridProps {
-  movies: Movie[];
-  onSelected: (movie: Movie) => void;
+  readonly movies: Movie[];
+  readonly onSelect: (movie: Movie) => void;
 }
 
-function MovieGrid({ movies, onSelected }: MovieGridProps) {
+function MovieGrid({ movies, onSelect }: MovieGridProps) {
   return (
     <ul className={css.grid}>
       {movies.map(movie => (
-        <li key={String(movie.id)} onClick={() => onSelected(movie)}>
+        <li key={String(movie.id)} onClick={() => onSelect(movie)}>
           <div className={css.card}>
             <img
               className={css.image}

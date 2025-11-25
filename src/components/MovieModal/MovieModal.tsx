@@ -4,8 +4,8 @@ import { createPortal } from 'react-dom';
 import type { Movie } from '../../types/movie';
 
 interface MovieModalProps {
-  movie: Movie;
-  onClose: () => void;
+  readonly movie: Movie;
+  readonly onClose: () => void;
 }
 
 function MovieModal({ movie, onClose }: MovieModalProps) {
